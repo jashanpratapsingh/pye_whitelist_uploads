@@ -213,7 +213,7 @@ class S3Handler:
             logger.error(f"Error uploading validator image to S3: {str(e)}")
             return None
     
-    def upload_validator_image_from_telegram(
+    async def upload_validator_image_from_telegram(
         self,
         file_obj,
         validator_name: str,
@@ -231,9 +231,9 @@ class S3Handler:
             S3 URL of uploaded image, or None if upload failed
         """
         try:
-            # Download file data
+            # Download file data (async method)
             logger.info(f"Downloading image from Telegram for validator: {validator_name}, type: {image_type}")
-            image_data = file_obj.download_as_bytearray()
+            image_data = await file_obj.download_as_bytearray()
             logger.info(f"Downloaded {len(image_data)} bytes from Telegram")
             return self.upload_validator_image(bytes(image_data), validator_name, image_type)
         except Exception as e:

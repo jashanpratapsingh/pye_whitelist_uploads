@@ -446,7 +446,7 @@ async def handle_image(update: Update, context: ContextTypes.DEFAULT_TYPE):
             if step == "pt_image":
                 # Upload PT image with naming convention
                 logger.info(f"Attempting to upload PT image for validator: {validator_name}")
-                s3_url = s3_handler.upload_validator_image_from_telegram(file, validator_name, "psol")
+                s3_url = await s3_handler.upload_validator_image_from_telegram(file, validator_name, "psol")
                 
                 if not s3_url:
                     error_msg = (
@@ -467,7 +467,8 @@ async def handle_image(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 session["data"]["pt_image_url"] = s3_url
                 session["step"] = "yt_image"
                 await update.message.reply_text(
-                    f"✅ PT image uploaded: {s3_url}\n\n"
+                    f"✅ PT image uploaded!\n\n"
+                    f"URL: `{s3_url}`\n\n"
                     "Now please send the **YT image**:\n"
                     "• Upload an image, OR\n"
                     "• Type 'default' to use the default YT image",
@@ -477,7 +478,7 @@ async def handle_image(update: Update, context: ContextTypes.DEFAULT_TYPE):
             elif step == "yt_image":
                 # Upload YT image with naming convention
                 logger.info(f"Attempting to upload YT image for validator: {validator_name}")
-                s3_url = s3_handler.upload_validator_image_from_telegram(file, validator_name, "ysol")
+                s3_url = await s3_handler.upload_validator_image_from_telegram(file, validator_name, "ysol")
                 
                 if not s3_url:
                     error_msg = (
@@ -498,7 +499,8 @@ async def handle_image(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 session["data"]["yt_image_url"] = s3_url
                 session["step"] = "organization_id"
                 await update.message.reply_text(
-                    f"✅ YT image uploaded: {s3_url}\n\n"
+                    f"✅ YT image uploaded!\n\n"
+                    f"URL: `{s3_url}`\n\n"
                     "Now please send the **Organization ID** (optional):\n"
                     "• Enter a number, OR\n"
                     "• Type 'skip' to leave it blank",
