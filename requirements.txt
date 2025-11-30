@@ -1,0 +1,18 @@
+python-telegram-bot>=22.0
+python-dotenv==1.0.0
+supabase==2.3.0
+boto3==1.34.0
+requests==2.31.0
+gotrue>=2.10.0,<2.11.0
+
+# IMPORTANT: Due to dependency conflicts, use install_dependencies.sh instead:
+#   ./install_dependencies.sh
+#
+# Or install manually in this order:
+#   1. pip install "gotrue>=2.10.0,<2.11.0"
+#   2. pip install python-telegram-bot>=22.0 python-dotenv==1.0.0 boto3==1.34.0 requests==2.31.0
+#   3. pip install supabase==2.3.0
+#   4. pip install --force-reinstall "gotrue>=2.10.0,<2.11.0"
+#
+# The gotrue 2.10.0 version fixes the proxy argument issue with httpx
+
